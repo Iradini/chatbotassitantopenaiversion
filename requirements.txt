@@ -1,0 +1,17 @@
+langchain
+langchain-openai
+langchain-community
+langchain-text-splitters
+langserve
+fastapi
+uvicorn
+python-dotenv
+python-multipart
+pypdf
+faiss-cpu
+requests
+beautifulsoup4
+lxml
+email-validator
+sse-starlette
+streamlit

@@ -1,0 +1,31 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    environment:
+      - PORT=8000
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - OPENAI_MODEL=gpt-4o
+      - OPENAI_EMBED_MODEL=text-embedding-3-small
+      - VECTORSTORE_DIR=/data/storage
+      - VECTORSTORE_IMPL=faiss
+    volumes:
+      - backend_storage:/data
+    ports:
+      - "8000:8000"
+
+  ui:
+    build:
+      context: .
+      dockerfile: Dockerfile.ui
+    environment:
+      - PORT=8501
+      - LANGSERVE_BASE_URL=http://backend:8000
+    ports:
+      - "8501:8501"
+    depends_on:
+      - backend
+
+volumes:
+  backend_storage:
